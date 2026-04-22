@@ -34,16 +34,17 @@
   },
   "upload_source_maps": true,
   /**
-   * D1 Database — create with: npx wrangler d1 create kew-design-leads
+   * D1 Database — create with: npx wrangler d1 create kew-design-landing
    * Then paste the returned database_id below
    */
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "kew-design-leads",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_name": "kew-design-landing",
+      "database_id": "2db874fc-275c-44bc-b70e-62d212ec96a7",
     },
   ],
+  "account_id": "741f3b751020526267f3ed763a096e2d",
   /**
    * Smart Placement
    * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
