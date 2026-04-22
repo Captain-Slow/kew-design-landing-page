@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import { useSpring, useTrail, animated } from "@react-spring/web";
 
 const heroLines = [
@@ -56,32 +57,14 @@ export default function Hero() {
           transform: bgSpring.bgY.to((y) => `translateY(${y}px)`),
         }}
       >
-        {/* Placeholder — swap for <Image> with real interior photography */}
-        <div
-          className="w-full h-full"
-          style={{
-            background: `
-              radial-gradient(ellipse at 72% 32%, rgba(218, 202, 180, 0.75) 0%, transparent 52%),
-              radial-gradient(ellipse at 22% 78%, rgba(175, 158, 136, 0.55) 0%, transparent 48%),
-              linear-gradient(150deg, #c4b8aa 0%, #a89880 38%, #8e7a66 100%)
-            `,
-          }}
-        />
-        {/* Subtle architectural lines suggestion */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `
-              linear-gradient(90deg, rgba(0,0,0,0) 55%, rgba(180,162,140,0.25) 100%),
-              repeating-linear-gradient(
-                90deg,
-                transparent,
-                transparent 18%,
-                rgba(255,255,255,0.03) 18%,
-                rgba(255,255,255,0.03) 18.1%
-              )
-            `,
-          }}
+        {/* Background interior photography — Unsplash: MD SHAFAAT HOSSAIN */}
+        <Image
+          src="https://images.unsplash.com/photo-1713832139688-79676097edde?auto=format&fit=crop&w=2560&q=80"
+          alt="Luxury interior design living room"
+          fill
+          priority
+          sizes="100vw"
+          style={{ objectFit: "cover", objectPosition: "center" }}
         />
         {/* Left dark overlay for text legibility */}
         <div

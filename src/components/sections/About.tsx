@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import Image from "next/image";
 import { animated, useSpring } from "@react-spring/web";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -147,18 +148,15 @@ export default function About() {
                   bottom: "8px",
                 }}
               />
-              {/* Placeholder — replace with actual interior photography */}
-              <div
-                className="w-full flex items-center justify-center"
-                style={{
-                  aspectRatio: "3/4",
-                  background:
-                    "linear-gradient(160deg, #d8d0c8 0%, #beb2a4 100%)",
-                }}
-              >
-                <span className="font-sans text-[10px] tracking-[0.2em] text-white/50 uppercase">
-                  Studio Photo
-                </span>
+              {/* Studio photo — Unsplash: Michael Brown */}
+              <div className="w-full relative" style={{ aspectRatio: "3/4" }}>
+                <Image
+                  src="https://images.unsplash.com/photo-1757524522335-02f88c0b09c8?auto=format&fit=crop&w=800&q=80"
+                  alt="Modern living room with warm wood accents"
+                  fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  style={{ objectFit: "cover" }}
+                />
               </div>
             </div>
 
@@ -173,17 +171,15 @@ export default function About() {
                   bottom: "8px",
                 }}
               />
-              <div
-                className="w-full flex items-center justify-center"
-                style={{
-                  aspectRatio: "3/4",
-                  background:
-                    "linear-gradient(160deg, #ccc4bc 0%, #b0a498 100%)",
-                }}
-              >
-                <span className="font-sans text-[10px] tracking-[0.2em] text-white/50 uppercase">
-                  Project Detail
-                </span>
+              {/* Project detail — Unsplash: Alex Tyson */}
+              <div className="w-full relative" style={{ aspectRatio: "3/4" }}>
+                <Image
+                  src="https://images.unsplash.com/photo-1722606487934-5a667d80023e?auto=format&fit=crop&w=800&q=80"
+                  alt="Curated living room with art and dining table"
+                  fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  style={{ objectFit: "cover" }}
+                />
               </div>
             </div>
           </animated.div>

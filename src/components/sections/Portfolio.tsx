@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { animated } from "@react-spring/web";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
@@ -13,11 +14,23 @@ const projects = [
     duration: "3 months",
     description:
       "A serene apartment transformation featuring bespoke joinery, layered warm textures, and a restrained palette of stone, linen, and aged brass.",
-    mainBg: "linear-gradient(145deg, #d4cdc6 0%, #bfb5aa 100%)",
-    galleryBgs: [
-      "linear-gradient(145deg, #ccc5be 0%, #b8b0a6 100%)",
-      "linear-gradient(145deg, #c8c2bb 0%, #b4ada4 100%)",
-      "linear-gradient(145deg, #d0c9c2 0%, #bbb4ac 100%)",
+    mainImg:
+      "https://images.unsplash.com/photo-1716221234833-1888747eabec?auto=format&fit=crop&w=1600&q=80",
+    mainAlt:
+      "Warm residential living room with custom furniture — Riverside Apartment, Kew",
+    galleryImgs: [
+      {
+        src: "https://images.unsplash.com/photo-1667375185256-9bf71ce75e15?auto=format&fit=crop&w=800&q=80",
+        alt: "Living room seating area",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1638454668466-e8dbd5462f20?auto=format&fit=crop&w=800&q=80",
+        alt: "Luxury bedroom with desk and window",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1667375186016-db03fabfc259?auto=format&fit=crop&w=800&q=80",
+        alt: "Modern living room with statement furniture",
+      },
     ],
   },
   {
@@ -29,11 +42,22 @@ const projects = [
     duration: "6 months",
     description:
       "A family home redesign that weaves contemporary finishes with organic materials — open-plan living spaces that invite both calm and connection.",
-    mainBg: "linear-gradient(145deg, #c8c2bc 0%, #b0a89e 100%)",
-    galleryBgs: [
-      "linear-gradient(145deg, #c4beb8 0%, #aca6a0 100%)",
-      "linear-gradient(145deg, #ccc6c0 0%, #b4ada8 100%)",
-      "linear-gradient(145deg, #c0bab4 0%, #a8a29c 100%)",
+    mainImg:
+      "https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=1600&q=80",
+    mainAlt: "Open-plan living and kitchen space — The Grove House, Richmond",
+    galleryImgs: [
+      {
+        src: "https://images.unsplash.com/photo-1658218635253-64728f6234be?auto=format&fit=crop&w=800&q=80",
+        alt: "Neutral-toned living room with large windows",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1702243491280-1da4839be171?auto=format&fit=crop&w=800&q=80",
+        alt: "Open kitchen and dining area",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1746439302510-4e0894dfd359?auto=format&fit=crop&w=800&q=80",
+        alt: "Cozy family living room",
+      },
     ],
   },
   {
@@ -45,11 +69,22 @@ const projects = [
     duration: "8 months",
     description:
       "A premium penthouse defined by bespoke millwork, statement lighting, and curated art — a considered expression of refined contemporary luxury.",
-    mainBg: "linear-gradient(145deg, #dcd4cc 0%, #c4b8ac 100%)",
-    galleryBgs: [
-      "linear-gradient(145deg, #d4ccc4 0%, #bcb4ac 100%)",
-      "linear-gradient(145deg, #d8d0c8 0%, #c0b8b0 100%)",
-      "linear-gradient(145deg, #d0c8c0 0%, #b8b0a8 100%)",
+    mainImg:
+      "https://images.unsplash.com/photo-1715688831161-064f33283c6c?auto=format&fit=crop&w=1600&q=80",
+    mainAlt: "Luxury living room with statement chandelier — Mayfair Penthouse",
+    galleryImgs: [
+      {
+        src: "https://images.unsplash.com/photo-1774940122986-47dc6c7c575b?auto=format&fit=crop&w=800&q=80",
+        alt: "Grand living room with staircase and chandelier",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1746439307632-cba0f8effbed?auto=format&fit=crop&w=800&q=80",
+        alt: "Modern living room with decorative ceiling lights",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1677129666238-fca7ff425276?auto=format&fit=crop&w=800&q=80",
+        alt: "Spacious living room with floor-to-ceiling windows",
+      },
     ],
   },
 ];
@@ -126,14 +161,15 @@ function ProjectRow({
               bottom: "8px",
             }}
           />
-          {/* Placeholder — replace with actual project photography */}
-          <div
-            className="w-full aspect-[16/10] flex items-center justify-center relative"
-            style={{ background: project.mainBg }}
-          >
-            <span className="font-sans text-[10px] tracking-[0.22em] text-white/50 uppercase">
-              Feature Image
-            </span>
+          {/* Feature image */}
+          <div className="w-full aspect-[16/10] relative overflow-hidden">
+            <Image
+              src={project.mainImg}
+              alt={project.mainAlt}
+              fill
+              sizes="(max-width: 768px) 100vw, 60vw"
+              style={{ objectFit: "cover" }}
+            />
           </div>
         </div>
 
@@ -176,15 +212,15 @@ function ProjectRow({
 
       {/* Gallery row */}
       <div className="grid grid-cols-3 gap-3 md:gap-4">
-        {project.galleryBgs.map((bg, i) => (
-          <div
-            key={i}
-            className="aspect-[4/3] flex items-center justify-center"
-            style={{ background: bg }}
-          >
-            <span className="font-sans text-[9px] tracking-[0.2em] text-white/40 uppercase">
-              Detail {i + 1}
-            </span>
+        {project.galleryImgs.map((img, i) => (
+          <div key={i} className="aspect-[4/3] relative overflow-hidden">
+            <Image
+              src={img.src}
+              alt={img.alt}
+              fill
+              sizes="(max-width: 768px) 33vw, 20vw"
+              style={{ objectFit: "cover" }}
+            />
           </div>
         ))}
       </div>
